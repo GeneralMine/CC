@@ -20,7 +20,7 @@ local function refuelAll()
             local isFuel = turtle.refuel(0) -- Check if the item is a valid fuel source without consuming it
 
             if isFuel then
-                local refueled = turtle.refuel(1) -- Consume one unit of the fuel item
+                local refueled = turtle.refuel(64) -- Consume one unit of the fuel item
                 if refueled then
                     currentFuel = turtle.getFuelLevel()
 
