@@ -17,17 +17,19 @@ local function refuelAll()
         local itemDetail = turtle.getItemDetail()
 
         if itemDetail then
-            local fuelValue = turtle.refuel(0) -- Check if the item is a valid fuel source without consuming it
+            local isFuel = turtle.refuel(0) -- Check if the item is a valid fuel source without consuming it
 
-            if fuelValue > 0 then
-                local refueledAmount = turtle.refuel(1) -- Consume one unit of the fuel item
-                currentFuel = currentFuel + refueledAmount
+            if isFuel then
+                local refueled = turtle.refuel(1) -- Consume one unit of the fuel item
+                if refueled then
+                    currentFuel = turtle.getFuelLevel()
 
-                print("Refueled with " .. itemDetail.name .. ". Current fuel level: " .. currentFuel)
+                    print("Refueled with " .. itemDetail.name .. ". Current fuel level: " .. currentFuel)
 
-                if currentFuel >= maxFuel then
-                    print("Turtle is fully refueled.")
-                    return
+                    if currentFuel >= maxFuel then
+                        print("Turtle is fully refueled.")
+                        return
+                    end
                 end
             end
         end
